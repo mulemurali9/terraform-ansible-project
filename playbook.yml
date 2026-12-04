@@ -1,0 +1,26 @@
+---
+- name: Configure EC2 Web Server
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Start Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy website
+      copy:
+        content: |
+          <html>
+          <h1>Terraform and Ansible Project</h1>
+          <p>AWS Infrastructure Automation Successful!</p>
+          </html>
+        dest: /var/www/html/index.html
